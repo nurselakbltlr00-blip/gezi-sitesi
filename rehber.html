@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pırlanta rehberi</title>
+  <meta name="description" content="Kesim, renk, berraklık ve karat ne demek?">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ust">
+    <a class="marka" href="index.html">Kırağı</a>
+    <nav aria-label="Ana menü">
+      <a href="index.html">Pırlanta</a>
+      <a href="koleksiyon.html">Koleksiyon</a>
+      <a href="tasarla.html">Tasarla</a>
+      <a href="rehber.html" aria-current="page">Rehber</a>
+      <a href="iletisim.html">İletişim</a>
+    </nav>
+  </header>
+  <main>
+<div class="kbas"><h1>Bir pırlantayı okumak</h1><p>Uzmanlar taşı dört özelliğe göre değerlendirir: kesim, renk, berraklık ve karat. Dördünü de burada dene.</p></div>
+<section class="ders"><div><h2>Kesim</h2><p id="kess" aria-live="polite"></p><div class="sec" id="oran"><button data-o="sig" aria-pressed="false">Sığ</button><button data-o="ideal" aria-pressed="true">İdeal</button><button data-o="derin" aria-pressed="false">Derin</button></div></div><figure><svg viewBox="50 0 300 255" role="img" aria-label="Işığın taşın içindeki yolu"><path id="profil"/><path id="isin"/></svg></figure></section>
+<section class="ders"><div><h2>Renk</h2><p>Ölçek D harfiyle başlar, Z’ye gittikçe taş sararır.</p><label class="alan">Renk derecesi <output id="rd"></output><input type="range" id="renk" min="0" max="22" value="0"></label><p id="rs" aria-live="polite"></p></div><figure><svg viewBox="-100 -100 200 200" aria-hidden="true"><g id="rtas"></g><circle id="rfiltre" r="90" fill="#f2c230" style="mix-blend-mode:multiply"/></svg></figure></section>
+<section class="ders"><div><h2>Berraklık</h2><p id="bs" aria-live="polite"></p><div class="sec" id="ber"><button data-b="fl" aria-pressed="true">FL</button><button data-b="vvs" aria-pressed="false">VVS</button><button data-b="vs" aria-pressed="false">VS</button><button data-b="si" aria-pressed="false">SI</button><button data-b="i" aria-pressed="false">I</button></div></div><figure><svg viewBox="-100 -100 200 200" aria-hidden="true"><g id="btas"></g><g id="izler"></g></svg></figure></section>
+<section class="ders"><div><h2>Karat</h2><p>Karat boyutu değil ağırlığı ölçer. Bir karat 0,2 gramdır.</p><label class="alan">Ağırlık <output id="kd"></output><input type="range" id="kar" min="0.25" max="4" step="0.05" value="1"></label><p id="ks" aria-live="polite"></p></div><figure><svg viewBox="-75 -75 150 150" aria-hidden="true"><g id="ktas"></g></svg></figure></section>
+<section class="ders"><div><h2>Evde bakım</h2><ul><li>Ilık su, birkaç damla bulaşık deterjanı ve yumuşak diş fırçası yeter.</li><li>Yıkarken lavabonun giderini kapat.</li><li>Elmas çok serttir ama sert bir darbeyle çatlayabilir. Spor ve temizlikte çıkar.</li><li>Her takıyı ayrı kesede sakla, elmas diğer takıları çizer.</li></ul></div><div data-taki="bileklik"></div></section>
+  </main>
+  <footer class="alt">Kırağı, okul ödevi için tasarlanmış kurgusal bir markadır.</footer>
+  <script src="script.js"></script>
+</body>
+</html>

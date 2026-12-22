@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yüzüğünü tasarla</title>
+  <meta name="description" content="Kesimi, metali, karatı ve yazıyı seç.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ust">
+    <a class="marka" href="index.html">Kırağı</a>
+    <nav aria-label="Ana menü">
+      <a href="index.html">Pırlanta</a>
+      <a href="koleksiyon.html">Koleksiyon</a>
+      <a href="tasarla.html" aria-current="page">Tasarla</a>
+      <a href="rehber.html">Rehber</a>
+      <a href="iletisim.html">İletişim</a>
+    </nav>
+  </header>
+  <main>
+<div class="kbas"><h1>Yüzüğünü tasarla</h1></div>
+<section class="atolye"><div class="sahne"><svg id="yuzuk" viewBox="60 -25 280 375" role="img" aria-label="Tasarladığın yüzük"><defs><linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop class="m1"/><stop class="m2" offset=".28"/><stop class="m3" offset=".5"/><stop class="m1" offset=".68"/><stop class="m2" offset="1"/></linearGradient><path id="yay" d="M106 232A94 94 0 0 0 294 232"/></defs>
+<circle cx="200" cy="232" r="98" fill="none" stroke="url(#mt)" stroke-width="24"/><path d="M168 146L182 126H218L232 146L214 152H186Z" fill="url(#mt)"/><g id="ust" class="tas"></g><text font-family="Forum" font-size="17" letter-spacing="2" fill="#2c0519" text-anchor="middle"><textPath href="#yay" startOffset="50%" id="kazi">sonsuza dek</textPath></text></svg></div>
+<div class="yan"><fieldset id="kesim" style="margin-top:0"><legend>Kesim</legend><div class="sec"><button data-k="yuvarlak" aria-pressed="true">Yuvarlak</button><button data-k="damla" aria-pressed="false">Damla</button><button data-k="zumrut" aria-pressed="false">Zümrüt</button><button data-k="markiz" aria-pressed="false">Markiz</button></div></fieldset>
+<fieldset id="metal"><legend>Metal</legend><div class="sec"><button data-m="" data-ad="platin" aria-pressed="true"><i></i>Platin</button><button data-m="sari" data-ad="sarı altın" aria-pressed="false"><i class="sari"></i>Sarı altın</button><button data-m="gul" data-ad="rose altın" aria-pressed="false"><i class="gul"></i>Rose altın</button></div></fieldset>
+<label class="alan">Büyüklük <output id="krd"></output><input type="range" id="karat" min="0.3" max="3" step="0.05" value="1"></label>
+<label class="alan">Yüzüğe yazı<input type="text" id="yazi" maxlength="18" value="sonsuza dek"></label>
+<p class="ozet" id="ozet" aria-live="polite"></p></div></section>
+  </main>
+  <footer class="alt">Kırağı, okul ödevi için tasarlanmış kurgusal bir markadır.</footer>
+  <script src="script.js"></script>
+</body>
+</html>

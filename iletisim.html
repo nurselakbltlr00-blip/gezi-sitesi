@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kırağı: İletişim</title>
+  <meta name="description" content="Kırağı’ya mesaj gönder.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ust">
+    <a class="marka" href="index.html">Kırağı</a>
+    <nav aria-label="Ana menü">
+      <a href="index.html">Pırlanta</a>
+      <a href="koleksiyon.html">Koleksiyon</a>
+      <a href="tasarla.html">Tasarla</a>
+      <a href="rehber.html">Rehber</a>
+      <a href="iletisim.html" aria-current="page">İletişim</a>
+    </nav>
+  </header>
+  <main>
+<div class="kbas"><h1>Bize yaz</h1><p>Her alanı doldurdukça kutu biraz daha açılır.</p></div>
+<section class="mektup"><div><svg class="kutu" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="hl"><stop stop-color="#ffd6ea" stop-opacity=".75"/><stop offset="1" stop-color="#ff9cc4" stop-opacity="0"/></radialGradient><clipPath id="kes"><path d="M-50 -80H350V206H-50Z"/></clipPath></defs>
+<circle class="hale" cx="150" cy="140" r="150" fill="url(#hl)"/><path d="M62 190H238V215H62Z" fill="#1c0210"/><g clip-path="url(#kes)"><g class="ic"><g id="kutas"></g></g></g>
+<path d="M54 198H246L238 282Q237 290 228 290H72Q63 290 62 282Z" fill="#c2477f"/><path d="M54 198H246L245 210H55Z" fill="#e58bb3"/><g class="kapak"><path d="M50 198V164Q50 144 72 144H228Q250 144 250 164V198Z" fill="#d65f94"/><path d="M50 186H250V198H50Z" fill="#f3b4cf"/></g><path d="M138 200H162V218Q150 228 138 218Z" fill="#eef3f8"/></svg><p class="bilgi">Kırağı kurgusal bir markadır. Mesajlar siteyi hazırlayan öğrenciye ulaşır.</p></div>
+<form name="iletisim" method="POST" data-netlify="true" netlify-honeypot="bos">
+<input type="hidden" name="form-name" value="iletisim"><p hidden><label>Boş bırak <input name="bos"></label></p>
+<label>Adın<input name="ad" autocomplete="name" maxlength="40" required></label>
+<label>E-posta<input name="eposta" type="email" autocomplete="email" required></label>
+<label>Konu<select name="konu"><option>Yüzük tasarımı</option><option>Bakım sorusu</option><option>Diğer</option></select></label>
+<label>Mesajın<textarea name="mesaj" rows="5" maxlength="1000" required></textarea></label>
+<button class="dugme">Mesajı gönder</button><p id="sonuc2" role="status"></p></form></section>
+  </main>
+  <footer class="alt">Kırağı, okul ödevi için tasarlanmış kurgusal bir markadır.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
