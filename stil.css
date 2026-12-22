@@ -322,215 +322,306 @@ img {
     }
 }
 
+
 /* =========================================
-   ANİMASYONLAR
+   ANİMASYONLAR (şık ve akıcı)
    ========================================= */
 
-/* --- Animasyon tanımları --- */
-@keyframes belir {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-
-@keyframes yukariKay {
-    from { opacity: 0; transform: translateY(30px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes soldanKay {
-    from { opacity: 0; transform: translateX(-80px); }
-    to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes sagdanKay {
-    from { opacity: 0; transform: translateX(80px); }
-    to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes suzul {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-15px); }
-}
-
-@keyframes sekilDegistir {
-    0%, 100% { border-radius: 50% 10% 50% 10%; }
-    50%      { border-radius: 10% 50% 10% 50%; }
-}
-
-@keyframes ucak {
-    0%   { left: -60px; top: 60%; }
-    50%  { top: 20%; }
-    100% { left: 105%; top: 55%; }
+@keyframes yumusakGel {
+    from { opacity: 0; transform: translateY(24px); filter: blur(3px); }
+    to   { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
 @keyframes harfAcil {
-    from { letter-spacing: 12px; opacity: 0; }
+    from { letter-spacing: 14px; opacity: 0; }
     to   { letter-spacing: 2px; opacity: 1; }
 }
 
-@keyframes zipla {
-    0%, 100% { transform: translateY(-50%) scale(1); }
-    50%      { transform: translateY(-50%) scale(1.25); }
+@keyframes rotaCiz {
+    to { stroke-dashoffset: 0; }
 }
 
-/* --- Üst kısım: logo harfleri açılarak gelir, uçak geçer --- */
+@keyframes pinDus {
+    0%   { opacity: 0; transform: translateY(-30px) scale(0.5); }
+    60%  { opacity: 1; transform: translateY(4px) scale(1.1); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes halka {
+    0%   { r: 6;  opacity: 0.8; }
+    100% { r: 22; opacity: 0; }
+}
+
+@keyframes renkAkisi {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes sekilDegistir {
+    0%, 100% { border-radius: 50% 12% 50% 12%; }
+    50%      { border-radius: 12% 50% 12% 50%; }
+}
+
+/* --- Üst kısım --- */
 .ust {
-    position: relative;
-    overflow: hidden;
-}
-
-.ust::before {
-    content: "✈️";
-    position: absolute;
-    font-size: 26px;
-    animation: ucak 9s linear infinite;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
 }
 
 .ust .marka {
-    animation: harfAcil 1.2s ease-out;
+    animation: harfAcil 1.2s cubic-bezier(.2, .8, .2, 1);
 }
 
 .ust .slogan {
-    animation: belir 1s ease-out 0.6s backwards;
+    animation: yumusakGel 0.9s ease-out 0.5s backwards;
 }
 
-/* Menü linkleri hafif yukarı kalkar */
+/* Menü: altta ortadan açılan çizgi */
 .gezinme a {
-    display: inline-block;
-    transition: border-color 0.3s, color 0.3s, transform 0.3s;
+    position: relative;
+    border-bottom: 4px solid transparent;
 }
 
-.gezinme a:hover {
-    transform: translateY(-3px);
+.gezinme a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    right: 50%;
+    bottom: -4px;
+    height: 4px;
+    background: #f2a541;
+    transition: left 0.35s, right 0.35s;
 }
 
-/* --- Karşılama bölümü --- */
-.karsilama-yazi {
-    animation: soldanKay 0.9s ease-out;
+.gezinme a:hover::after {
+    left: 0;
+    right: 0;
 }
 
+/* --- Karşılama --- */
+.karsilama-yazi h1 {
+    animation: yumusakGel 0.9s ease-out 0.2s backwards;
+}
+
+.karsilama-yazi p {
+    animation: yumusakGel 0.9s ease-out 0.4s backwards;
+}
+
+.karsilama-yazi .dugme {
+    animation: yumusakGel 0.9s ease-out 0.6s backwards;
+}
+
+/* Sağdaki renkli kutu: renkleri akar, şekli yavaşça değişir */
 .karsilama-gorsel {
-    animation: sagdanKay 0.9s ease-out,
-               sekilDegistir 8s ease-in-out 1s infinite;
+    position: relative;
+    background: linear-gradient(135deg, #f2a541, #e76f51, #1f4e5f, #2a9d8f);
+    background-size: 300% 300%;
+    animation: yumusakGel 1s ease-out 0.3s backwards,
+               renkAkisi 12s ease infinite,
+               sekilDegistir 10s ease-in-out infinite;
+    box-shadow: 0 20px 40px rgba(31, 78, 95, 0.25);
 }
 
-.karsilama-gorsel {
-    text-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+/* animasyon.js'in eklediği rota çizimi */
+.rota-svg {
+    width: 85%;
+    height: 85%;
 }
 
+.rota-svg .yol {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: rotaCiz 2.5s ease-in-out 0.8s forwards;
+}
+
+.rota-svg .yol-golge {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.25);
+    stroke-width: 3;
+    stroke-dasharray: 2 8;
+}
+
+.rota-svg .pin {
+    fill: #fff;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    opacity: 0;
+    animation: pinDus 0.6s ease-out forwards;
+}
+
+.rota-svg .pin1 { animation-delay: 0.8s; }
+.rota-svg .pin2 { animation-delay: 1.9s; }
+.rota-svg .pin3 { animation-delay: 3.2s; }
+
+.rota-svg .halka {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    animation: halka 1.8s ease-out 3.4s infinite;
+    opacity: 0;
+}
+
+/* Buton: soldan dolan arka plan */
 .dugme {
     position: relative;
-    transition: background 0.3s, color 0.3s, padding 0.3s;
+    overflow: hidden;
+    z-index: 0;
+    transition: color 0.35s;
+}
+
+.dugme::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #1f4e5f;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(.2, .8, .2, 1);
+    z-index: -1;
 }
 
 .dugme:hover {
-    padding-right: 34px;
+    background: transparent;
+    color: #fff;
 }
 
-/* --- Öne çıkan kutular sırayla gelir --- */
+.dugme:hover::before {
+    transform: scaleX(1);
+}
+
+/* --- Kutular: üstüne gelince yükselir, arka plan dolar --- */
 .kutu {
-    animation: yukariKay 0.7s ease-out backwards;
-    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
+    transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), box-shadow 0.35s, border-color 0.3s;
 }
 
-.kutu:nth-child(1) { animation-delay: 0.3s; }
-.kutu:nth-child(2) { animation-delay: 0.5s; }
-.kutu:nth-child(3) { animation-delay: 0.7s; }
+.kutu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(242, 165, 65, 0.12), rgba(31, 78, 95, 0.08));
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+    z-index: -1;
+}
 
 .kutu:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 18px rgba(31, 78, 95, 0.15);
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(31, 78, 95, 0.15);
+}
+
+.kutu:hover::before {
+    transform: translateY(0);
 }
 
 .kutu .ikon {
     display: inline-block;
-    animation: suzul 3s ease-in-out infinite;
+    transition: transform 0.4s;
 }
 
-.kutu:nth-child(2) .ikon { animation-delay: 0.5s; }
-.kutu:nth-child(3) .ikon { animation-delay: 1s; }
+.kutu:hover .ikon {
+    transform: scale(1.2) rotate(-8deg);
+}
 
-/* --- Rotalar: şehir kutuları bir soldan bir sağdan gelir --- */
+/* --- Şehirler --- */
 .sehir {
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), box-shadow 0.35s;
 }
-
-.sehir:nth-child(odd) {
-    animation: soldanKay 0.8s ease-out backwards;
-}
-
-.sehir:nth-child(even) {
-    animation: sagdanKay 0.8s ease-out backwards;
-}
-
-.sehir:nth-child(2) { animation-delay: 0.15s; }
-.sehir:nth-child(3) { animation-delay: 0.3s; }
-.sehir:nth-child(4) { animation-delay: 0.45s; }
-.sehir:nth-child(5) { animation-delay: 0.6s; }
 
 .sehir:hover {
-    transform: scale(1.02);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
+.sehir-renk {
+    transition: font-size 0.4s, letter-spacing 0.4s;
 }
 
 .sehir:hover .sehir-renk {
-    animation: suzul 1.2s ease-in-out infinite;
+    font-size: 78px;
 }
 
 .etiket {
-    transition: background 0.3s, color 0.3s;
+    transition: background 0.3s, color 0.3s, transform 0.3s;
 }
 
 .etiket:hover {
     background: #f2a541;
     color: #fff;
+    transform: translateY(-2px);
 }
 
-/* --- İpuçları: maddeler sırayla gelir, numaralar zıplar --- */
+/* --- İpuçları --- */
 .ipucu-liste li {
-    animation: yukariKay 0.6s ease-out backwards;
-    transition: transform 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
-
-.ipucu-liste li:nth-child(1) { animation-delay: 0.1s; }
-.ipucu-liste li:nth-child(2) { animation-delay: 0.25s; }
-.ipucu-liste li:nth-child(3) { animation-delay: 0.4s; }
-.ipucu-liste li:nth-child(4) { animation-delay: 0.55s; }
-.ipucu-liste li:nth-child(5) { animation-delay: 0.7s; }
 
 .ipucu-liste li:hover {
     transform: translateX(8px);
+    box-shadow: -4px 0 0 #e76f51, 0 6px 16px rgba(0, 0, 0, 0.06);
 }
 
-.ipucu-liste li:hover::before {
-    animation: zipla 0.5s ease-in-out;
-}
-
-.bavul {
-    animation: belir 1s ease-out 1s backwards;
-}
-
-/* --- Hakkımızda: iki sütun iki yandan gelir --- */
-.iki-sutun > div:first-child {
-    animation: soldanKay 0.8s ease-out backwards;
-}
-
-.iki-sutun > div:last-child {
-    animation: sagdanKay 0.8s ease-out 0.2s backwards;
-}
-
-.form-alani button {
+.ipucu-liste li::before {
     transition: background 0.3s, transform 0.3s;
 }
 
+.ipucu-liste li:hover::before {
+    background: #1f4e5f;
+    transform: translateY(-50%) scale(1.15);
+}
+
+/* --- Form --- */
+.form-alani input,
+.form-alani textarea {
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.form-alani input:focus,
+.form-alani textarea:focus {
+    background: #fffaf2;
+}
+
+.form-alani button {
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
 .form-alani button:hover {
-    transform: scale(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(231, 111, 81, 0.35);
+}
+
+/* --- Kaydırdıkça beliren öğeler (animasyon.js ile çalışır) --- */
+.gizli {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(.2, .8, .2, 1);
+}
+
+.gizli.soldan { transform: translateX(-50px); }
+.gizli.sagdan { transform: translateX(50px); }
+
+.gizli.gorundu {
+    opacity: 1;
+    transform: none;
 }
 
 /* --- Hareket istemeyenler için kapat --- */
 @media (prefers-reduced-motion: reduce) {
-    * {
+    *, *::before, *::after {
         animation: none !important;
         transition: none !important;
     }
+    .gizli { opacity: 1; transform: none; }
+    .rota-svg .yol { stroke-dashoffset: 0; }
+    .rota-svg .pin { opacity: 1; }
 }
