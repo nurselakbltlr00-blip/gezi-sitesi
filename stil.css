@@ -321,3 +321,216 @@ img {
         columns: 1;
     }
 }
+
+/* =========================================
+   ANİMASYONLAR
+   ========================================= */
+
+/* --- Animasyon tanımları --- */
+@keyframes belir {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes yukariKay {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes soldanKay {
+    from { opacity: 0; transform: translateX(-80px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes sagdanKay {
+    from { opacity: 0; transform: translateX(80px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes suzul {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-15px); }
+}
+
+@keyframes sekilDegistir {
+    0%, 100% { border-radius: 50% 10% 50% 10%; }
+    50%      { border-radius: 10% 50% 10% 50%; }
+}
+
+@keyframes ucak {
+    0%   { left: -60px; top: 60%; }
+    50%  { top: 20%; }
+    100% { left: 105%; top: 55%; }
+}
+
+@keyframes harfAcil {
+    from { letter-spacing: 12px; opacity: 0; }
+    to   { letter-spacing: 2px; opacity: 1; }
+}
+
+@keyframes zipla {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50%      { transform: translateY(-50%) scale(1.25); }
+}
+
+/* --- Üst kısım: logo harfleri açılarak gelir, uçak geçer --- */
+.ust {
+    position: relative;
+    overflow: hidden;
+}
+
+.ust::before {
+    content: "✈️";
+    position: absolute;
+    font-size: 26px;
+    animation: ucak 9s linear infinite;
+}
+
+.ust .marka {
+    animation: harfAcil 1.2s ease-out;
+}
+
+.ust .slogan {
+    animation: belir 1s ease-out 0.6s backwards;
+}
+
+/* Menü linkleri hafif yukarı kalkar */
+.gezinme a {
+    display: inline-block;
+    transition: border-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.gezinme a:hover {
+    transform: translateY(-3px);
+}
+
+/* --- Karşılama bölümü --- */
+.karsilama-yazi {
+    animation: soldanKay 0.9s ease-out;
+}
+
+.karsilama-gorsel {
+    animation: sagdanKay 0.9s ease-out,
+               sekilDegistir 8s ease-in-out 1s infinite;
+}
+
+.karsilama-gorsel {
+    text-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.dugme {
+    position: relative;
+    transition: background 0.3s, color 0.3s, padding 0.3s;
+}
+
+.dugme:hover {
+    padding-right: 34px;
+}
+
+/* --- Öne çıkan kutular sırayla gelir --- */
+.kutu {
+    animation: yukariKay 0.7s ease-out backwards;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.kutu:nth-child(1) { animation-delay: 0.3s; }
+.kutu:nth-child(2) { animation-delay: 0.5s; }
+.kutu:nth-child(3) { animation-delay: 0.7s; }
+
+.kutu:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(31, 78, 95, 0.15);
+}
+
+.kutu .ikon {
+    display: inline-block;
+    animation: suzul 3s ease-in-out infinite;
+}
+
+.kutu:nth-child(2) .ikon { animation-delay: 0.5s; }
+.kutu:nth-child(3) .ikon { animation-delay: 1s; }
+
+/* --- Rotalar: şehir kutuları bir soldan bir sağdan gelir --- */
+.sehir {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.sehir:nth-child(odd) {
+    animation: soldanKay 0.8s ease-out backwards;
+}
+
+.sehir:nth-child(even) {
+    animation: sagdanKay 0.8s ease-out backwards;
+}
+
+.sehir:nth-child(2) { animation-delay: 0.15s; }
+.sehir:nth-child(3) { animation-delay: 0.3s; }
+.sehir:nth-child(4) { animation-delay: 0.45s; }
+.sehir:nth-child(5) { animation-delay: 0.6s; }
+
+.sehir:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.sehir:hover .sehir-renk {
+    animation: suzul 1.2s ease-in-out infinite;
+}
+
+.etiket {
+    transition: background 0.3s, color 0.3s;
+}
+
+.etiket:hover {
+    background: #f2a541;
+    color: #fff;
+}
+
+/* --- İpuçları: maddeler sırayla gelir, numaralar zıplar --- */
+.ipucu-liste li {
+    animation: yukariKay 0.6s ease-out backwards;
+    transition: transform 0.3s;
+}
+
+.ipucu-liste li:nth-child(1) { animation-delay: 0.1s; }
+.ipucu-liste li:nth-child(2) { animation-delay: 0.25s; }
+.ipucu-liste li:nth-child(3) { animation-delay: 0.4s; }
+.ipucu-liste li:nth-child(4) { animation-delay: 0.55s; }
+.ipucu-liste li:nth-child(5) { animation-delay: 0.7s; }
+
+.ipucu-liste li:hover {
+    transform: translateX(8px);
+}
+
+.ipucu-liste li:hover::before {
+    animation: zipla 0.5s ease-in-out;
+}
+
+.bavul {
+    animation: belir 1s ease-out 1s backwards;
+}
+
+/* --- Hakkımızda: iki sütun iki yandan gelir --- */
+.iki-sutun > div:first-child {
+    animation: soldanKay 0.8s ease-out backwards;
+}
+
+.iki-sutun > div:last-child {
+    animation: sagdanKay 0.8s ease-out 0.2s backwards;
+}
+
+.form-alani button {
+    transition: background 0.3s, transform 0.3s;
+}
+
+.form-alani button:hover {
+    transform: scale(1.06);
+}
+
+/* --- Hareket istemeyenler için kapat --- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
